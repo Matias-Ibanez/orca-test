@@ -9,6 +9,7 @@ Podés usar la calculadora desde Python o desde la terminal. Solo necesitás Pyt
 | `calculator.py` | Funciones para las siete operaciones. |
 | `calculator_cli.py` | Interfaz de línea de comandos. |
 | `test_calculator.py` | Pruebas unitarias de la API. |
+| `test_calculator_cli.py` | Pruebas de la CLI. |
 | `README.md` | Documentación y ejemplos de uso. |
 
 ## API de Python
