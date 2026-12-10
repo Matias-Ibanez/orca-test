@@ -17,6 +17,7 @@ class TestCalculatorCLI(unittest.TestCase):
     def test_operations_print_numeric_results(self):
         cases = [
             ("add", ("0.1", "0.2"), 0.3),
+            ("add", ("1.5", "-2.5e-1"), 1.25),
             ("subtract", ("-2.5", "1.25"), -3.75),
             ("multiply", ("1.5", "2.5"), 3.75),
             ("divide", ("7.5", "2.0"), 3.75),
@@ -25,7 +26,7 @@ class TestCalculatorCLI(unittest.TestCase):
             ("modulo", ("7.5", "-2.0"), -0.5),
         ]
         for command, operands, expected in cases:
-            with self.subTest(command=command):
+            with self.subTest(command=command, operands=operands):
                 result = self.run_cli(command, *operands)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(result.stderr, "")
@@ -38,6 +39,12 @@ class TestCalculatorCLI(unittest.TestCase):
         for command in ("add", "subtract", "multiply", "divide", "power", "sqrt", "modulo"):
             with self.subTest(command=command):
                 self.assertRegex(result.stdout, rf"\b{command}\b")
+
+    def test_sqrt_help(self):
+        result = self.run_cli("sqrt", "--help")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, "")
+        self.assertRegex(result.stdout, r"(?m)^usage:.*\bsqrt\b")
 
     def test_invalid_arguments(self):
         cases = [(), ("unknown",), ("add", "abc", "2"), ("sqrt",), ("sqrt", "4", "2")]
