@@ -27,6 +27,15 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     expected = OPERAND_COUNTS[args.operation]
+    if args.operands[:1] in (["-h"], ["--help"]):
+        operation_parser = argparse.ArgumentParser(
+            prog=f"{parser.prog} {args.operation}",
+        )
+        for index in range(1, expected + 1):
+            operation_parser.add_argument(f"operand{index}", metavar=f"OPERAND{index}")
+        operation_parser.print_help()
+        operation_parser.exit()
+
     if len(args.operands) != expected:
         parser.error(f"{args.operation} requires {expected} operand(s)")
 
