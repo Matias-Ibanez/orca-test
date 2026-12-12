@@ -1,6 +1,12 @@
 # Calculadora en Python v2
 
-Podés usar la calculadora desde Python o desde la terminal. Solo necesitás Python 3. Las pruebas usan `unittest`, que viene con la biblioteca estándar.
+Podés usar la calculadora desde el navegador, desde Python o desde la terminal. Solo necesitás Python 3. Las pruebas usan `unittest`, que viene con la biblioteca estándar.
+
+## Uso desde el navegador
+
+Ejecutá `python3 -m calculator_web` y abrí [la calculadora local](http://127.0.0.1:8000/). Iniciá sesión con el usuario de demostración `demo` y la contraseña `calcula123`. También podés probar con `ana` y `calcula456`.
+
+Elegí una operación, ingresá los operandos y calculá el resultado. Para la raíz cuadrada alcanza con un operando. Podés cerrar la sesión desde la calculadora. Las cuentas son simuladas y las sesiones se guardan en memoria hasta que cierres sesión o detengas el servidor con Ctrl+C.
 
 ## Estructura del proyecto
 
@@ -8,6 +14,9 @@ Podés usar la calculadora desde Python o desde la terminal. Solo necesitás Pyt
 | --- | --- |
 | `calculator.py` | Funciones para las siete operaciones. |
 | `calculator_cli.py` | Interfaz de línea de comandos. |
+| `calculator_web.py` | Servidor HTTP local, sesiones y API de cálculo. |
+| `web/` | Interfaz web en español. |
+| `test_calculator_web.py` | Pruebas de integración por HTTP. |
 | `test_calculator.py` | Pruebas unitarias de la API. |
 | `test_calculator_cli.py` | Pruebas de la CLI. |
 | `README.md` | Documentación y ejemplos de uso. |

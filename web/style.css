@@ -1,0 +1,96 @@
+* { box-sizing: border-box; }
+[hidden], p:empty { display: none; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: #122f34;
+  background: radial-gradient(#bcdad5 1px, transparent 1px) 0 0 / 20px 20px #eff8f6;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  width: min(100%, 28rem);
+  min-width: 0;
+  background: white;
+  border: 1px solid #cadeda;
+  border-radius: 1.5rem;
+  padding: clamp(1.2rem, 5vw, 2.25rem);
+  box-shadow: 0 14px 48px #133f3b18;
+}
+
+header, .session {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+header {
+  border-bottom: 1px solid #dbe8e5;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.icon {
+  background: #123c40;
+  color: #8fffe2;
+  padding: .55rem;
+  border-radius: .75rem;
+  font: bold 1rem/1 monospace;
+}
+
+h1, h2 { margin: 0; letter-spacing: -.04em; }
+h1 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
+h2 { font-size: 1.25rem; }
+aside, .display {
+  background: #e7f7f2;
+  padding: .85rem 1rem;
+  border-radius: .75rem;
+  font-size: .9rem;
+  line-height: 1.8;
+}
+aside { margin-top: .75rem; }
+code { font-weight: bold; color: #00584d; }
+.session { justify-content: space-between; }
+strong, output { overflow-wrap: anywhere; }
+form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
+label { font-weight: 600; font-size: .95rem; min-width: 0; }
+.numbers { display: flex; gap: 1rem; }
+.numbers label { flex: 1; }
+input, select, button {
+  width: 100%;
+  padding: .8rem;
+  color: inherit;
+  background: white;
+  border: 1px solid #799393;
+  border-radius: .65rem;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+input, select { display: block; margin-top: .35rem; }
+button {
+  cursor: pointer;
+  background: #00695c;
+  color: white;
+  border: none;
+  font-weight: 650;
+}
+button:hover { background: #005044; }
+#logout {
+  width: auto;
+  color: #006053;
+  background: transparent;
+  text-decoration: underline;
+  padding: .7rem 0;
+}
+:focus-visible { outline: 3px solid #3162d1; outline-offset: 3px; }
+button:disabled { opacity: .65; cursor: wait; }
+output { display: block; font-size: 2rem; font-weight: 650; line-height: 1.3; }
+[role="alert"] { margin-bottom: 0; color: #a32127; }
+@media (max-width: 24rem) {
+  .numbers { flex-direction: column; }
+}
