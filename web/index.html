@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="icon" aria-hidden="true">+ −<br>× =</span>
+      <h1>Calculadora</h1>
+    </header>
+    <section id="login" hidden>
+      <h2>Iniciar sesión</h2>
+      <aside>Acceso de prueba<br>Usuario <code>demo</code> · Contraseña <code>calcula123</code></aside>
+      <form id="credentials">
+        <label>Usuario<input name="username" autocomplete="username" required></label>
+        <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+        <button>Ingresar</button>
+      </form>
+    </section>
+    <section id="calculator" hidden>
+      <div class="session"><strong id="account"></strong><button id="logout">Cerrar sesión</button></div>
+      <form id="calculation">
+        <label>Operación
+          <select name="operation">
+            <option value="add">Suma (+)</option>
+            <option value="subtract">Resta (−)</option>
+            <option value="multiply">Multiplicación (×)</option>
+            <option value="divide">División (÷)</option>
+            <option value="power">Potencia (aᵇ)</option>
+            <option value="sqrt">Raíz cuadrada (√)</option>
+            <option value="modulo">Módulo (resto)</option>
+          </select>
+        </label>
+        <div class="numbers">
+          <label>Número A<input id="a" name="a" type="number" step="any" required></label>
+          <label>Número B<input id="b" name="b" type="number" step="any" required></label>
+        </div>
+        <button>Calcular</button>
+        <div class="display">Resultado<output for="a b">—</output></div>
+      </form>
+    </section>
+    <p role="status">Consultando sesión…</p>
+    <p role="alert"></p>
+    <noscript>Activá JavaScript para usar la calculadora.</noscript>
+  </main>
+</body>
+</html>
